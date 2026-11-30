@@ -40,3 +40,90 @@
 
 ### Решение 1.
 
+В рамках дз развернута отказоустойчивая веб-инфраструктура в Yandex Cloud с использованием Terraform.
+
+В качестве веб-серверов используется готовый образ LAMP. Веб-страница формируется при запуске виртуальных машин с помощью Cloud-init. Изображение для страницы хранится в Yandex Object Storage и доступно по публичной ссылке.
+
+Инициализировали Terraform:
+
+`terraform init`
+
+Проверили конфигурацию:
+
+`terraform validate`
+
+Посмотреть план создания инфраструктуры:
+
+`terraform plan`
+
+Применили план:
+
+`terraform apply`
+
+После выполнения Terraform создает необходимые сетевые ресурсы, Object Storage, сервисные аккаунты, Instance Group и Network Load Balancer
+
+
+Созданная виртуальная сеть и публичная подсеть Yandex Cloud
+
+![5](screenshots/5.png)
+
+Создание Object Storage и проверка доступности загруженного изображения
+
+![6](screenshots/6.png)
+
+![6.1](screenshots/6.1.png)
+
+![7](screenshots/7.png)
+
+Веб-страница LAMP с изображением из Object Storage, доступная через Network Load Balancer
+
+![7.1](screenshots/7.1.png)
+
+### Проверка ресурсов
+
+Проверка виртуальных машин:
+
+![1](screenshots/1.png)
+
+Проверка Instance Group:
+
+![2](screenshots/2.png)
+
+![3](screenshots/3.png)
+
+Проверка экземпляров группы:
+
+![4](screenshots/4.png)
+
+Проверка Network Load Balancer
+
+![8](screenshots/8.png)
+
+Network Load Balancer с публичным IP-адресом и настроенным HTTP-портом.
+
+![9](screenshots/9.png)
+
+Проверка работы веб-сайта и балансировки
+
+![10](screenshots/10.png)
+
+Проверка доступности веб-сайта и распределения HTTP-запросов между виртуальными машинами
+
+![11](screenshots/11.png)
+
+Проверка отказоустойчивости
+
+Остановка виртуальной машины
+
+Для демонстрации использовалась lamp-ha-web-1
+
+![12](screenshots/12.png)
+
+Промежуточное состояние Instance Group во время восстановления виртуальной машины
+
+![13](screenshots/13.png)
+
+Автоматическое восстановление остановленной ВМ и возвращение Instance Group к трем работающим экземплярам.
+
+![14](screenshots/14.png)
+
